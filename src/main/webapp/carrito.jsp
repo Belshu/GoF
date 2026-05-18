@@ -1,6 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <!DOCTYPE html>
+
 <form action="pedido" method="post">
     <h2>Datos del cliente</h2>
 
@@ -17,7 +18,7 @@
     <label>Tipo de pedido:</label>
     <select name="TIPO_PEDIDO">
         <option value="normal">Normal</option>
-        <option value="urgente">Urgente</option>
+        <option value="premium">premium</option>
     </select>
 
     <br><br>

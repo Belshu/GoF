@@ -7,6 +7,13 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
+import com.ejemplo.domain.facturas.Factura;
+import com.ejemplo.domain.notificaciones.Notificacion;
+import com.ejemplo.domain.pedidos.Pedido;
+import com.ejemplo.factory.IFactoria;
+import com.ejemplo.factory.FactoriaNormal;
+import com.ejemplo.factory.FactoriaPremium;
+
 /**
  * Servlet implementation class PedidoServlet
  */
@@ -26,8 +33,25 @@ public class PedidoServlet extends HttpServlet {
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		response.getWriter().append("Served at: ").append(request.getContextPath());
+		String tipo = request.getParameter("TIPO_PEDIDO");
+		
+		IFactoria fabrica;
+		
+		if("premium".equals(tipo)) {
+			fabrica = new FactoriaPremium();
+		} else {
+			fabrica = new FactoriaNormal();
+		}
+		
+		Pedido pedido = fabrica.crearPedido();
+        Factura factura = fabrica.crearFactura();
+        Notificacion notificacion = fabrica.crearNotificacion();
+        
+        request.setAttribute("PEDIDO", pedido);
+        request.setAttribute("FACTURA", factura);
+        request.setAttribute("NOTIFICACION", notificacion);
+
+        request.getRequestDispatcher("resultado.jsp").forward(request, response);
 	}
 
 	/**
