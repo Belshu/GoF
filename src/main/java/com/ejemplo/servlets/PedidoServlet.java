@@ -7,6 +7,13 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
+import com.ejemplo.domain.Carrito;
+import com.ejemplo.domain.Cliente;
+import com.ejemplo.domain.factory.CreadorPedido;
+import com.ejemplo.domain.factory.CreadorPedidoNormal;
+import com.ejemplo.domain.factory.CreadorPedidoUrgente;
+import com.ejemplo.domain.pedidos.Pedido;
+
 /**
  * Servlet implementation class PedidoServlet
  */
@@ -26,8 +33,32 @@ public class PedidoServlet extends HttpServlet {
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		response.getWriter().append("Served at: ").append(request.getContextPath());
+		Carrito carrito = (Carrito) request.getSession().getAttribute("CARRITO");
+		
+		if(carrito == null || carrito.getLineas().isEmpty()) {
+			request.setAttribute("ERROR", "No puedes confirmar un pedido con el carrito vacío.");
+            request.getRequestDispatcher("resultado.jsp").forward(request, response);
+            return;
+		}
+		
+		String nombre = request.getParameter("nombre");
+        String email = request.getParameter("email");
+        String tipoPedido = request.getParameter("tipoPedido");
+
+        Cliente cliente = new Cliente(nombre, email);
+        
+		CreadorPedido creador;
+		String tipo = request.getParameter("TIPO_PEDIDO");
+		
+		if("urgente".equals(tipo)) {
+			creador = new CreadorPedidoUrgente();
+		} else {
+			creador = new CreadorPedidoNormal();
+		}
+		
+		Pedido pedido = creador.procesarPedido(cliente, carrito.getLineas());
+		request.setAttribute("PEDIDO", pedido);
+		request.getRequestDispatcher("resultado.jsp").forward(request, response);
 	}
 
 	/**
