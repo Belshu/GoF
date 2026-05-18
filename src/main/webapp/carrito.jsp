@@ -1,26 +1,34 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
+<%@ page import="com.ejemplo.domain.Pedido, com.ejemplo.domain.LineaPedido" %>
 <!DOCTYPE html>
+
+<%
+    Pedido pedido = (Pedido) request.getAttribute("PEDIDO");
+%>
+
+<html>
+<body>
 <form action="pedido" method="post">
     <h2>Datos del cliente</h2>
 
-    <label>Nombre:</label>
-    <input type="text" name="nombre" required>
+    <input type="text" name="nombre" placeholder="Nombre" required>
+    <input type="email" name="email" placeholder="Email" required>
 
-    <br>
+    <h2>Envío</h2>
+    <input type="text" name="direccion" placeholder="Dirección de envío" required>
 
-    <label>Email:</label>
-    <input type="email" name="email" required>
-
-    <br>
-
-    <label>Tipo de pedido:</label>
-    <select name="TIPO_PEDIDO">
-        <option value="normal">Normal</option>
-        <option value="urgente">Urgente</option>
+    <h2>Pago</h2>
+    <select name="metodoPago">
+        <option value="Tarjeta">Tarjeta</option>
+        <option value="PayPal">PayPal</option>
+        <option value="Transferencia">Transferencia</option>
     </select>
 
-    <br><br>
+    <h2>Observaciones</h2>
+    <textarea name="observaciones"></textarea>
 
     <button type="submit">Confirmar pedido</button>
 </form>
+</body>
+</html>
