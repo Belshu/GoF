@@ -1,6 +1,6 @@
 package com.ejemplo.domain;
 
-public class Producto {
+public class Producto implements Cloneable {
     private int id;
     private String nombre;
     private double precio;
@@ -17,8 +17,24 @@ public class Producto {
     public String getNombre() { return nombre; }
     public double getPrecio() { return precio; }
     public int getStock() { return stock; }
+    
+    public void setNombre(String nombre) {
+    	this.nombre = nombre;
+    }
+    
+    public void setPrecio(double precio) {
+    	this.precio = precio;
+    }
+    
+    public void setStock(int stock) {
+    	this.stock = stock;
+    }
 
     public void reducirStock(int cantidad) {
         this.stock -= cantidad;
+    }
+    
+    public Producto clonar() {
+    	return new Producto(id, nombre, precio, stock);
     }
 }
