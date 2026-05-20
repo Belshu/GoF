@@ -17,7 +17,16 @@
     <label>Tipo de pedido:</label>
     <select name="TIPO_PEDIDO">
         <option value="normal">Normal</option>
-        <option value="urgente">Urgente</option>
+        <option value="premium">Premium</option>
+    </select>
+    
+    <br><br>
+
+	<label>Método de pago:</label>
+    <select name="METODO_PAGO">
+    	<option value="tarjeta">Tarjeta</option>
+    	<option value="paypal">Paypal</option>
+    	<option value="transferencia">Transferencia bancaria</option>
     </select>
 
     <br><br>
