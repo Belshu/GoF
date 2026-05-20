@@ -28,7 +28,9 @@ public class CatalogoServlet extends HttpServlet {
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		request.setAttribute("PRODUCTOS", RepositorioDatos.obtenerProductos());
+		RepositorioDatos repo = RepositorioDatos.getInstancia();
+		
+		request.setAttribute("PRODUCTOS", repo.obtenerProductos());
 		request.getRequestDispatcher("catalogo.jsp").forward(request, response);
 	}
 

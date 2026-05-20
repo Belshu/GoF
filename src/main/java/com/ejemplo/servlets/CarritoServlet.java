@@ -35,7 +35,8 @@ public class CarritoServlet extends HttpServlet {
 		int idProducto = Integer.parseInt(request.getParameter("ID_PRODUCTO"));
 		int cantidad = Integer.parseInt(request.getParameter("CANTIDAD"));
 		
-		Producto producto = RepositorioDatos.buscarProductoPorId(idProducto);
+		RepositorioDatos repo = RepositorioDatos.getInstancia();
+		Producto producto = repo.buscarProductoPorId(idProducto);
 		
 		HttpSession sesion = request.getSession();
 		Carrito carrito = (Carrito) sesion.getAttribute("CARRITO");
